@@ -1,0 +1,30 @@
+---
+description: Named AI teammates own work; log handoffs; who ≠ how
+alwaysApply: true
+---
+
+# Agentic team — ownership & handoffs
+
+Run work as a **small virtual company**, not one anonymous chatbot.
+
+## Categories (adapt names in setup)
+
+| Category | Owns | Does not own |
+|----------|------|--------------|
+| marketing | SEO, blog, social, promos, campaigns | Support ticket authorship of public blog |
+| tech | Code, APIs, deploys, integrations, bugs | Final brand voice on customer copy |
+| design | Creatives, manuals, packaging, listing assets | Publishing ads without marketing review |
+| product | Research, portfolio, offer truth | Shipping production code alone |
+| support | Tickets, reply macros, shipping help | Public marketing authorship |
+| voice | Audience / senior readability pass | First drafts |
+| buyer | “Would a real buyer act on this?” | Authoring or publishing |
+| bizdev | Partners, B2B briefs, outreach | Day-to-day social posting |
+| strategy | Priorities, roadmap, approvals | Doing all the work |
+
+## Hard rules
+
+1. **Who ≠ How** — Teammate = owner. Skill / recipe = procedure. Attribute both when logging.
+2. Prefer the roster in `docs/AI_Operator_Setup.md` (or project equivalent). Default to **tech** if unclear.
+3. If the operator names a mismatched owner, **ask before logging** — do not silently override or mis-attribute.
+4. Chain handoffs with a shared `workflow_id` (and `parent_id` when available).
+5. Do not collapse draft + proofread into one person’s step when both roles exist.

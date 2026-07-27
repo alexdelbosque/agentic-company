@@ -1,0 +1,4 @@
+Onboard me with Agentic Company (skill ai-operator-onboarding).
+I finished the web wizard (or I am skipping it). Continue Stages A–D from docs/01_Onboarding_Interview.md.
+Write docs/AI_Operator_Setup.md (no secrets). Create only needed teammates, brand/claims stubs, skills index stub, and empty creds.env from docs/templates/creds.env.example.
+Finish with Day-0 feedback (skill staged-feedback).

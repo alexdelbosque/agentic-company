@@ -1,0 +1,18 @@
+---
+description: Numbered project folders; no secrets in docs; scratch not at root
+alwaysApply: true
+---
+
+# Folder & secrets hygiene
+
+## Folders
+
+- Prefer numbered project areas: `NN_Name_Of_Folder` (`Title_Case` + underscores)
+- Keep framework names (`src`, `app`, `templates`, `tests`, …) conventional
+- Put scratch under an archive/temp area — not loose files at repo root
+
+## Secrets
+
+- Real credentials only in gitignored env / `creds/` paths
+- Setup docs and feedback reports: **key names only**, never values
+- Never commit filled `creds.env`, OAuth JSON, or token caches

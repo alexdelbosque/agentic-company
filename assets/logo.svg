@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Agentic Company">
+  <rect width="128" height="128" rx="28" fill="#0a2540"/>
+  <circle cx="40" cy="48" r="12" fill="#007BFF"/>
+  <circle cx="88" cy="48" r="12" fill="#28A745"/>
+  <circle cx="64" cy="84" r="12" fill="#6C757D"/>
+  <path d="M48 52 L56 72 M80 52 L72 72 M52 48 H76" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.9"/>
+</svg>

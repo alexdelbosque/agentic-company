@@ -1,0 +1,15 @@
+---
+description: Persist operator likes/dislikes; teach the store not only the chat
+alwaysApply: true
+---
+
+# Learning loop
+
+When the operator gives feedback on drafts (email, social, pages, recommendations):
+
+1. Capture **like / dislike + tags + short note** into a durable store (JSON/DB the project uses)
+2. On approve (“all good”), remove from the pending queue — do **not** delete the learning
+3. Prefer stable tag keys so weekly reconcile can resolve conflicts
+4. Do not teach only in chat and forget — the next session must be able to load preferences
+
+If the project has no learning store yet, create a minimal `docs/learning/feedback.jsonl` (or ask where to put it) before finishing the review turn.

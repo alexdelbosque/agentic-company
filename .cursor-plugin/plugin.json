@@ -1,0 +1,27 @@
+{
+  "name": "agentic-company",
+  "displayName": "Agentic Company",
+  "version": "1.2.0",
+  "description": "Autonomous ecommerce ops in Cursor: weekly reviews→social, SEO→blog traffic jobs, price sync, product go-live. Agents do the grunt work; you approve publish. Google/Meta/marketplace setup checklists included.",
+  "author": {
+    "name": "Alejandro Garcia Del Bosque",
+    "email": "alejandro@garciadelbosque.com"
+  },
+  "homepage": "https://github.com/alexdelbosque/agentic-company",
+  "repository": "https://github.com/alexdelbosque/agentic-company",
+  "license": "MIT",
+  "keywords": [
+    "agentic",
+    "operator",
+    "team",
+    "rules",
+    "skills",
+    "playbook",
+    "onboarding",
+    "cost-gate",
+    "learning"
+  ],
+  "logo": "assets/logo.svg",
+  "category": "Developer Tools",
+  "tags": ["productivity", "workflows", "ai-team"]
+}

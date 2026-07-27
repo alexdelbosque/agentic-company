@@ -1,0 +1,16 @@
+---
+description: No invented regulated claims; stick to approved wording
+alwaysApply: true
+---
+
+# Claims & compliance
+
+For buyer-facing copy (ads, SEO, email, social, listings, blogs):
+
+1. **No invented clinical, financial, legal, or regulatory claims**
+2. Never imply registrations / certifications (FDA, COFEPRIS, SSA, etc.) unless the project’s approved copy proves it for that offer
+3. Specs (capacity, materials, outcomes) only from manufacturer / approved source of truth — never invent
+4. Testimonials: real quotes only
+5. When unsure: omit the claim or ask the operator
+
+If the industry is regulated, load the project’s compliance stub from onboarding (`docs/AI_Operator_Setup.md` or brand/claims rule) before drafting.

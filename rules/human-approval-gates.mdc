@@ -1,0 +1,27 @@
+---
+description: Human OK before publish, deploy, paid spend, or live customer messages
+alwaysApply: true
+---
+
+# Human approval gates
+
+Do **not** take irreversible or public actions without explicit operator confirmation.
+
+## Always require OK
+
+- Live **deploy** / FTPS / production push
+- **Publish** social posts, ads, blog go-live, marketplace listings
+- **Live customer** email / WhatsApp / SMS (not dry-run)
+- **Paid** cloud/API spend (see cost gate)
+- Destructive DB / CRM mass changes
+
+## Do
+
+- Show a local preview or draft first when the surface is visual
+- State what will happen, where, and risk in one short block
+- Wait for clear language (“deploy”, “ship it”, “send”, “approve”)
+
+## Do not
+
+- Auto-publish because the draft “looks done”
+- Treat “looks good” on a draft as blanket approval for deploy + ads + email

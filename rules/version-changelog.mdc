@@ -1,0 +1,15 @@
+---
+description: Bump version + changelog when shippable surfaces change
+alwaysApply: true
+---
+
+# Version control — shippable surfaces
+
+When you change a **shippable or operator-facing** surface that has a version or changelog:
+
+1. Identify the surface (app, plugin, extension, dashboard module, public pack)
+2. Bump its version identifier when it has one (semver patch unless clearly minor/major)
+3. Document what operators/users will notice in that surface’s changelog (newest first)
+4. Tell the operator how to pick it up (reload, restart, deploy)
+
+Skip only for comment typos, pure archives, or docs that do not change runtime.

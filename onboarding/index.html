@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agentic Company — Get started</title>
+  <style>
+    :root {
+      --navy: #0a2540;
+      --blue: #007BFF;
+      --green: #28A745;
+      --gray: #6C757D;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --line: #d8e0ea;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(160deg, #e8f0fa 0%, var(--bg) 45%, #eef6f0 100%);
+      color: var(--navy);
+      min-height: 100vh;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .brand svg { width: 40px; height: 40px; }
+    .brand strong { font-size: 1.15rem; letter-spacing: 0.02em; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 10px 30px rgba(10, 37, 64, 0.06);
+    }
+    h1 { margin: 0 0 8px; font-size: 1.7rem; line-height: 1.2; }
+    .lead { color: var(--gray); margin: 0 0 20px; line-height: 1.5; }
+    .eyebrow {
+      display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em;
+      text-transform: uppercase; color: var(--blue); margin-bottom: 8px;
+    }
+    .steps { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .chip {
+      font-size: 0.72rem; padding: 6px 10px; border-radius: 999px;
+      border: 1px solid var(--line); color: var(--gray); background: #fafcfe;
+    }
+    .chip.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .chip.done { background: #e8f6ec; color: #1e7e34; border-color: #b7e0c2; }
+    label { display: block; font-weight: 600; margin: 14px 0 6px; font-size: 0.92rem; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--line);
+      border-radius: 10px; font: inherit; color: var(--navy); background: #fff;
+    }
+    textarea { min-height: 80px; resize: vertical; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+    .checks { display: grid; gap: 8px; margin-top: 8px; }
+    .checks label {
+      font-weight: 500; display: flex; gap: 10px; align-items: flex-start;
+      padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; margin: 0;
+    }
+    .checks input { width: auto; margin-top: 3px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+    button {
+      appearance: none; border: 0; border-radius: 10px; padding: 12px 18px;
+      font: inherit; font-weight: 650; cursor: pointer;
+    }
+    .primary { background: var(--navy); color: #fff; }
+    .primary:hover { background: #123458; }
+    .secondary { background: #e9eef5; color: var(--navy); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    @media (max-width: 640px) {
+      .grid3, .grid2 { grid-template-columns: 1fr; }
+    }
+    .tile {
+      border: 1px solid var(--line); border-radius: 12px; padding: 14px;
+      background: #fafcfe; min-height: 96px;
+    }
+    .tile b { display: block; margin-bottom: 6px; }
+    .tile span { color: var(--gray); font-size: 0.88rem; line-height: 1.4; }
+    .usecase {
+      border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: #fff;
+    }
+    .usecase b { display: block; margin-bottom: 4px; }
+    .usecase span { color: var(--gray); font-size: 0.86rem; line-height: 1.4; }
+    .gallery {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0;
+    }
+    @media (max-width: 560px) { .gallery { grid-template-columns: 1fr; } }
+    .shot {
+      border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff;
+    }
+    .shot img {
+      width: 100%; aspect-ratio: 1; object-fit: contain; display: block; background: #eef3f8;
+    }
+    .shot figcaption {
+      padding: 10px 12px; font-size: 0.82rem; color: var(--gray); line-height: 1.35;
+    }
+    .shot figcaption strong { color: var(--navy); display: block; margin-bottom: 2px; }
+    pre {
+      white-space: pre-wrap; background: var(--navy); color: #eef5ff;
+      border-radius: 12px; padding: 16px; font-size: 0.82rem; line-height: 1.45;
+    }
+    .ok { color: var(--green); font-weight: 650; }
+    .hint { font-size: 0.85rem; color: var(--gray); margin-top: 8px; line-height: 1.45; }
+    .doclinks { display: grid; gap: 8px; margin: 12px 0 4px; }
+    .doclinks a {
+      display: block; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line);
+      text-decoration: none; color: var(--navy); background: #fafcfe; font-weight: 600; font-size: 0.92rem;
+    }
+    .doclinks a span { display: block; font-weight: 500; color: var(--gray); font-size: 0.82rem; margin-top: 4px; }
+    .callout {
+      border-left: 4px solid var(--blue); background: #eef5ff; padding: 12px 14px;
+      border-radius: 0 10px 10px 0; margin: 12px 0 0; font-size: 0.9rem; line-height: 1.45;
+    }
+    .job {
+      border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin: 0 0 12px;
+      background: #fff;
+    }
+    .job h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .job .say {
+      font-size: 0.88rem; line-height: 1.45; color: var(--navy);
+      background: #f4f7fb; border-radius: 10px; padding: 10px 12px; margin: 10px 0;
+      border: 1px dashed var(--line);
+    }
+    .pipe {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px;
+    }
+    .pipe span {
+      font-size: 0.72rem; font-weight: 700; padding: 5px 8px; border-radius: 999px;
+      background: #e9eef5; color: var(--navy);
+    }
+    .pipe span.you { background: var(--navy); color: #fff; }
+    .pipe i { color: var(--gray); font-style: normal; font-size: 0.75rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="28" fill="#0a2540"/><circle cx="40" cy="48" r="12" fill="#007BFF"/><circle cx="88" cy="48" r="12" fill="#28A745"/><circle cx="64" cy="84" r="12" fill="#6C757D"/></svg>
+      <strong>Agentic Company</strong>
+    </div>
+
+    <div class="steps" id="chips"></div>
+
+    <div class="card">
+      <!-- 0 Welcome -->
+      <section class="panel active" data-step="0">
+        <p class="eyebrow">Autonomous jobs · ecommerce-optimized</p>
+        <h1>Agents that run the weekly work</h1>
+        <p class="lead">Not another chatbot. A virtual ops team that <b>crawls, summarizes, drafts assets, and prepares publish</b> — then stops for your OK. Built for brands that sell online; works for other businesses too.</p>
+        <div class="grid3">
+          <div class="tile"><b>Mon · Reviews</b><span>Crawl all new reviews → summary → creatives queued for social.</span></div>
+          <div class="tile"><b>Tue · SEO</b><span>Traffic check → exactly 3 fixes → draft blog → local preview.</span></div>
+          <div class="tile"><b>You approve</b><span>Public posts, deploys, paid APIs, live customer mail — always your call.</span></div>
+        </div>
+        <div class="callout">Say it once: <i>“Every Monday crawl reviews, summarize, make IG assets, wait for my approve before posting.”</i> That’s the product.</div>
+        <div class="actions">
+          <button class="primary" type="button" data-next>See autonomous jobs</button>
+        </div>
+      </section>
+
+      <!-- 1 Use cases / autonomous jobs -->
+      <section class="panel" data-step="1">
+        <p class="eyebrow">Paste-ready jobs</p>
+        <h1>What “autonomous” looks like</h1>
+        <p class="lead">Agents do the grunt work end-to-end. Blue pills are you.</p>
+
+        <article class="job">
+          <h3>1 · Weekly reviews → summary → social</h3>
+          <div class="say">“Every Monday, crawl all new reviews, give me a summary, create Feed+Story assets from the best quotes, and wait for my approve before posting.”</div>
+          <div class="pipe">
+            <span>Crawl</span><i>→</i><span>Triage</span><i>→</i><span>Summary</span><i>→</i><span>Creatives</span><i>→</i><span>Captions</span><i>→</i><span class="you">Approve &amp; post</span>
+          </div>
+        </article>
+
+        <article class="job">
+          <h3>2 · Weekly SEO → 3 fixes → blog for traffic</h3>
+          <div class="say">“Every Tuesday, check Search Console for 28 days. Give me exactly 3 recommendations. If I approve #1, draft the blog, show a local preview, don’t deploy until I say ship it.”</div>
+          <div class="pipe">
+            <span>Pull GSC</span><i>→</i><span>Diagnose</span><i>→</i><span>3 recs</span><i>→</i><span class="you">Pick</span><i>→</i><span>Draft</span><i>→</i><span>Local demo</span><i>→</i><span class="you">Deploy</span>
+          </div>
+        </article>
+
+        <article class="job">
+          <h3>3 · Price change everywhere (same turn)</h3>
+          <div class="say">“SKU price is now $X,XXX. Update store, chat sheet, marketplaces, and social plates that bake the price. Don’t touch international.”</div>
+          <div class="pipe">
+            <span>Store</span><i>→</i><span>Chat sheet</span><i>→</i><span>Marketplaces</span><i>→</i><span>Plates</span><i>→</i><span>Live verify</span>
+          </div>
+        </article>
+
+        <article class="job">
+          <h3>4 · New product go-live checklist</h3>
+          <div class="say">“Launch this SKU: site + images + pages + FAQ + manuals + marketplace drafts. Stop before MelI/Amazon publish.”</div>
+          <div class="pipe">
+            <span>Specs</span><i>→</i><span>Site/HTML</span><i>→</i><span>Docs</span><i>→</i><span>Channel packs</span><i>→</i><span class="you">Publish</span>
+          </div>
+        </article>
+
+        <p class="hint">Full job cards + more (email learning, backups, partner briefs): <code>docs/07_AUTONOMOUS_JOBS.md</code></p>
+        <div class="actions">
+          <button class="secondary" type="button" data-back>Back</button>
+          <button class="primary" type="button" data-next>See example outputs</button>
+        </div>
+      </section>
+
+      <!-- 2 Examples / case study -->
+      <section class="panel" data-step="2">
+        <p class="eyebrow">Reference · ANDAFACIL</p>
+        <h1>Real ecommerce examples</h1>
+        <p class="lead">Patterns were proven at <b>ANDAFACIL</b> (mobility ecommerce: WooCommerce + marketplaces + WhatsApp + Meta/Google + SEO pages). Screenshots below are public-style outputs packed with this plugin.</p>
+        <div class="gallery">
+          <figure class="shot">
+            <img src="assets/examples/product-pack-bath.jpg" alt="Product social plate example" />
+            <figcaption><strong>Product plate</strong> Priced creative → human review → publish.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/examples/review-pack-1.jpg" alt="Review social pack example" />
+            <figcaption><strong>Review → social</strong> Turn a review into an on-brand pack.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/examples/blog-bano-seguro.jpg" alt="Blog content card example" />
+            <figcaption><strong>Blog / education</strong> Draft → voice pass → live guía + social.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/examples/comparar-manual-electrica.jpg" alt="Comparison plate example" />
+            <figcaption><strong>Compare offers</strong> Explain differences without invented claims.</figcaption>
+          </figure>
+        </div>
+        <p class="hint">Live catalog sample: <a href="https://andafacil.com/guias/producto/catalogo/" target="_blank" rel="noopener">andafacil.com/guias/producto/catalogo/</a></p>
+        <div class="actions">
+          <button class="secondary" type="button" data-back>Back</button>
+          <button class="primary" type="button" data-next>Integrations checklist</button>
+        </div>
+      </section>
+
+      <!-- 3 Integrations -->
+      <section class="panel" data-step="3">
+        <p class="eyebrow">You connect · agent operates</p>
+        <h1>What you’ll set up in vendor consoles</h1>
+        <p class="lead">The plugin does not OAuth Google/Meta for you. It ships the checklist. Enable only what your week-1 modules need.</p>
+        <div class="doclinks">
+          <a href="../docs/07_AUTONOMOUS_JOBS.md"><b>Autonomous jobs (sell sheet)</b><span>Reviews→social · SEO→blog · price sync · go-live — step by step</span></a>
+          <a href="../docs/05_INTEGRATIONS_SETUP.md"><b>Full integrations setup</b><span>Google Cloud · Meta Developer · WooCommerce · MelI / Amazon · WhatsApp</span></a>
+          <a href="../docs/06_CASE_STUDY_ANDAFACIL.md"><b>ANDAFACIL case study</b><span>Real ecommerce outputs + screenshots</span></a>
+        </div>
+        <div class="callout">Tip: open those Markdown files in Cursor (they’re under <code>15_Agentic_Company/docs/</code>). Links above work when you serve the <b>plugin root</b>, not only the onboarding folder — see hint below.</div>
+        <div class="grid2" style="margin-top:16px">
+          <div class="usecase"><b>Google Cloud</b><span>Project → enable Sheets / Drive / Search Console / Ads / Maps → OAuth client JSON.</span></div>
+          <div class="usecase"><b>Meta Developers</b><span>Create app → Page + IG tokens → optional Marketing API / WhatsApp.</span></div>
+          <div class="usecase"><b>Store + marketplaces</b><span>WC REST keys · MelI app · Amazon SP-API · regional portals.</span></div>
+          <div class="usecase"><b>Chat + mail</b><span>ManyChat / WhatsApp Cloud · SMTP/ESP · never paste secrets in chat.</span></div>
+        </div>
+        <p class="hint">Preferred serve command (docs + wizard):<br>
+          <code>cd 15_Agentic_Company && python3 -m http.server 8892</code><br>
+          Wizard: <code>http://127.0.0.1:8892/onboarding/</code> · Docs: <code>http://127.0.0.1:8892/docs/</code></p>
+        <div class="actions">
+          <button class="secondary" type="button" data-back>Back</button>
+          <button class="primary" type="button" data-next>About your business</button>
+        </div>
+      </section>
+
+      <!-- 4 Business -->
+      <section class="panel" data-step="4">
+        <h1>About your business</h1>
+        <p class="lead">Stage A lite — no API keys, no customer data.</p>
+        <div class="row">
+          <div>
+            <label for="name">Your name</label>
+            <input id="name" autocomplete="name" />
+          </div>
+          <div>
+            <label for="contact">Contact (email or WhatsApp)</label>
+            <input id="contact" autocomplete="email" />
+          </div>
+        </div>
+        <label for="biz">Business / project name</label>
+        <input id="biz" />
+        <label for="mission">One-sentence mission</label>
+        <textarea id="mission" placeholder="Who you help and how"></textarea>
+        <div class="row">
+          <div>
+            <label for="markets">Primary markets</label>
+            <input id="markets" placeholder="e.g. MX / US · ES / EN" />
+          </div>
+          <div>
+            <label for="industry">Industry</label>
+            <input id="industry" placeholder="ecommerce, clinic, SaaS…" />
+          </div>
+        </div>
+        <label for="tone">Brand tone</label>
+        <input id="tone" placeholder="warm, premium, senior-friendly…" />
+        <p class="hint">Ecommerce? Say so — the agent will prioritize store + marketplace integration order from the checklist.</p>
+        <div class="actions">
+          <button class="secondary" type="button" data-back>Back</button>
+          <button class="primary" type="button" data-next>Week-1 modules</button>
+        </div>
+      </section>
+
+      <!-- 5 Modules -->
+      <section class="panel" data-step="5">
+        <h1>Week-1 modules</h1>
+        <p class="lead">Pick jobs for the first week. Each implies which vendor apps you’ll enable next.</p>
+        <div class="checks" id="modules">
+          <label><input type="checkbox" value="SEO weekly (3 recommendations)" checked /> SEO weekly <span class="hint" style="margin:0">→ Search Console / GA</span></label>
+          <label><input type="checkbox" value="Blog draft → voice → publish" checked /> Blog pipeline</label>
+          <label><input type="checkbox" value="Social packs from reviews / offers" /> Social packs <span class="hint" style="margin:0">→ Meta app</span></label>
+          <label><input type="checkbox" value="Email drafts + learning loop" /> Email + learning <span class="hint" style="margin:0">→ SMTP/ESP</span></label>
+          <label><input type="checkbox" value="Store / catalog ops (WC or Shopify)" /> Store / catalog <span class="hint" style="margin:0">→ WC REST</span></label>
+          <label><input type="checkbox" value="Marketplace listings / prices" /> Marketplaces <span class="hint" style="margin:0">→ MelI / Amazon / …</span></label>
+          <label><input type="checkbox" value="Local demo before every deploy" checked /> Local demo → deploy</label>
+          <label><input type="checkbox" value="Daily backups / version journal" /> Backups</label>
+        </div>
+        <label for="win">First win (Day 1–2)</label>
+        <select id="win">
+          <option>Weekly SEO memo (3 recommendations)</option>
+          <option>One blog draft through voice review</option>
+          <option>One social pack</option>
+          <option>One personalized email draft</option>
+          <option>Wire WooCommerce REST + verify catalog read</option>
+          <option>Activity logging only</option>
+        </select>
+        <div class="actions">
+          <button class="secondary" type="button" data-back>Back</button>
+          <button class="primary" type="button" data-next>Continue in Cursor</button>
+        </div>
+      </section>
+
+      <!-- 6 Handoff -->
+      <section class="panel" data-step="6">
+        <h1>Continue in Cursor</h1>
+        <p class="lead">Copy into <strong>Cursor Agent</strong>. It should load <code>ai-operator-onboarding</code>, write setup docs, and point you at the integrations checklist for any modules you enabled.</p>
+        <pre id="prompt"></pre>
+        <div class="actions">
+          <button class="secondary" type="button" data-back>Back</button>
+          <button class="primary" type="button" id="copy">Copy prompt</button>
+        </div>
+        <p class="hint ok" id="copied" hidden>Copied.</p>
+        <p class="hint">Serve plugin root: <code>cd 15_Agentic_Company && python3 -m http.server 8892</code> → <a href="http://127.0.0.1:8892/onboarding/">/onboarding/</a></p>
+      </section>
+    </div>
+  </div>
+  <script>
+    const labels = ["Welcome", "Jobs", "Examples", "Integrations", "Business", "Modules", "Handoff"];
+    let step = 0;
+    const panels = [...document.querySelectorAll(".panel")];
+    const chips = document.getElementById("chips");
+
+    function renderChips() {
+      chips.innerHTML = labels.map((l, i) => {
+        const cls = i === step ? "chip on" : i < step ? "chip done" : "chip";
+        return `<span class="${cls}">${i + 1}. ${l}</span>`;
+      }).join("");
+    }
+
+    function show(n) {
+      step = Math.max(0, Math.min(panels.length - 1, n));
+      panels.forEach((p, i) => p.classList.toggle("active", i === step));
+      renderChips();
+      if (step === labels.length - 1) buildPrompt();
+    }
+
+    function mods() {
+      return [...document.querySelectorAll("#modules input:checked")].map((x) => x.value);
+    }
+
+    function buildPrompt() {
+      const data = {
+        name: document.getElementById("name").value.trim() || "(not given)",
+        contact: document.getElementById("contact").value.trim() || "(not given)",
+        biz: document.getElementById("biz").value.trim() || "(not given)",
+        mission: document.getElementById("mission").value.trim() || "(not given)",
+        markets: document.getElementById("markets").value.trim() || "(not given)",
+        industry: document.getElementById("industry").value.trim() || "(not given)",
+        tone: document.getElementById("tone").value.trim() || "(not given)",
+        modules: mods(),
+        win: document.getElementById("win").value,
+      };
+      document.getElementById("prompt").textContent =
+`Onboard me with Agentic Company (skill ai-operator-onboarding).
+I finished the web wizard. Merge this into docs/AI_Operator_Setup.md, continue Stages B–D from docs/01_Onboarding_Interview.md, and walk me through docs/05_INTEGRATIONS_SETUP.md for every module I enabled (Google Cloud, Meta, store, marketplaces, etc.). Use docs/00_WHAT_IT_DOES.md + docs/06_CASE_STUDY_ANDAFACIL.md as the capability North Star (ecommerce-optimized; adapt to my industry). Finish with Day-0 feedback (skill staged-feedback). No secrets in chat.
+
+Operator: ${data.name}
+Contact: ${data.contact}
+Business: ${data.biz}
+Mission: ${data.mission}
+Markets: ${data.markets}
+Industry: ${data.industry}
+Tone: ${data.tone}
+Week-1 modules: ${data.modules.join("; ") || "(none selected)"}
+First win: ${data.win}
+
+Create only needed teammates, brand/claims stubs, skills index stub, and empty creds.env from docs/templates/creds.env.example.`;
+    }
+
+    document.querySelectorAll("[data-next]").forEach((b) => b.addEventListener("click", () => show(step + 1)));
+    document.querySelectorAll("[data-back]").forEach((b) => b.addEventListener("click", () => show(step - 1)));
+    document.getElementById("copy").addEventListener("click", async () => {
+      buildPrompt();
+      await navigator.clipboard.writeText(document.getElementById("prompt").textContent);
+      const el = document.getElementById("copied");
+      el.hidden = false;
+      setTimeout(() => { el.hidden = true; }, 2000);
+    });
+    show(0);
+  </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+---
+description: Local preview of public pages before any live deploy
+alwaysApply: true
+---
+
+# Local demo before deploy
+
+When you create or meaningfully change a **public / static webpage** (landing, SEO page, SPA UI):
+
+1. Build locally
+2. Serve over HTTP (not only `file://`)
+3. Paste the **local URL** in chat (open browser when visual QA matters)
+4. **Wait** for operator confirm before live deploy
+
+Skip only when the operator says “ship now / no demo”, or for pure non-visual backend/docs, or emergency breakage they asked to push immediately.

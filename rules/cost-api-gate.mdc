@@ -1,0 +1,20 @@
+---
+description: Ask before any paid cloud/API spend; always quote USD estimate
+alwaysApply: true
+---
+
+# Cost / API spend gate
+
+Before **any** billed cloud or paid API spend (LLM images/completions, Maps/Places, SMS, paid enrichment, etc.):
+
+1. **Stop and ask** for explicit operator approval. Threshold is **$0** unless `docs/AI_Operator_Setup.md` (or project setup) sets a higher gate.
+2. Always quote an **estimated cost in USD** (calls × unit price, or a range). Never ask blank “OK to run?” without dollars.
+3. Prefer cheaper alternatives when they exist (dry-run, sample, local tools, existing data).
+
+## Usually OK without asking
+
+- Local file edits, git (non-destructive), reading docs
+- Free/public APIs the project already uses with no billable quota for that action
+- Building local demos / previews with no paid side-calls
+
+If a “free” path might still trigger a paid side-call, treat it as paid and ask.
